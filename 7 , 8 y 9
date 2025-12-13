@@ -1,0 +1,181 @@
+parte 7
+
+class ConversorTemperatura {
+   ConversorTemperatura() {
+   }
+
+   public static double celsiusAFahrenheit(double celsius) {
+      return celsius * 9.0 / 5.0 + 32.0;
+   }
+
+   public static double fahrenheitACelsius(double fahrenheit) {
+      return (fahrenheit - 32.0) * 5.0 / 9.0;
+   }
+
+   public static double celsiusAKelvin(double celsius) {
+      return celsius + 273.15;
+   }
+
+   public static double kelvinACelsius(double kelvin) {
+      return kelvin - 273.15;
+   }
+
+   public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      System.out.println("=== CONVERSOR DE TEMPERATURA ===");
+      System.out.println("1. Celsius a Fahrenheit");
+      System.out.println("2. Fahrenheit a Celsius");
+      System.out.println("3. Celsius a Kelvin");
+      System.out.println("4. Kelvin a Celsius");
+      System.out.print("Elija una opción: ");
+      int opcion = sc.nextInt();
+      double temp;
+      double resultado;
+      switch (opcion) {
+         case 1:
+            System.out.print("Ingrese temperatura en Celsius: ");
+            temp = sc.nextDouble();
+            resultado = celsiusAFahrenheit(temp);
+            System.out.println("" + temp + "°C = " + resultado + "°F");
+            break;
+         case 2:
+            System.out.print("Ingrese temperatura en Fahrenheit: ");
+            temp = sc.nextDouble();
+            resultado = fahrenheitACelsius(temp);
+            System.out.println("" + temp + "°F = " + resultado + "°C");
+            break;
+         case 3:
+            System.out.print("Ingrese temperatura en Celsius: ");
+            temp = sc.nextDouble();
+            resultado = celsiusAKelvin(temp);
+            System.out.println("" + temp + "°C = " + resultado + "K");
+            break;
+         case 4:
+            System.out.print("Ingrese temperatura en Kelvin: ");
+            temp = sc.nextDouble();
+            resultado = kelvinACelsius(temp);
+            System.out.println("" + temp + "K = " + resultado + "°C");
+            break;
+         default:
+            System.out.println("Opción inválida");
+      }
+
+   }
+}
+
+
+parte 8
+
+
+class MayorMenor {
+   MayorMenor() {
+   }
+
+   public static void encontrarMayorMenor() {
+      Scanner sc = new Scanner(System.in);
+      boolean primerNumero = true;
+      int mayor = 0;
+      int menor = 0;
+
+      int numero;
+      do {
+         System.out.print("Ingrese un número (0 para terminar): ");
+         numero = sc.nextInt();
+         if (numero != 0) {
+            if (primerNumero) {
+               mayor = numero;
+               menor = numero;
+               primerNumero = false;
+            } else {
+               if (numero > mayor) {
+                  mayor = numero;
+               }
+
+               if (numero < menor) {
+                  menor = numero;
+               }
+            }
+         }
+      } while(numero != 0);
+
+      if (!primerNumero) {
+         System.out.println("El número mayor es: " + mayor);
+         System.out.println("El número menor es: " + menor);
+      } else {
+         System.out.println("No se ingresaron números.");
+      }
+
+   }
+
+   public static void main(String[] args) {
+      encontrarMayorMenor();
+   }
+}
+
+
+
+parte 9 
+
+
+
+class CalculadoraAreas {
+   CalculadoraAreas() {
+   }
+
+   public static double areaCirculo(double radio) {
+      double PI = 3.14159;
+      return PI * radio * radio;
+   }
+
+   public static double areaRectangulo(double base, double altura) {
+      return base * altura;
+   }
+
+   public static double areaTriangulo(double base, double altura) {
+      return base * altura / 2.0;
+   }
+
+   public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      System.out.println("=== CALCULADORA DE ÁREAS ===");
+      System.out.println("1. Área del círculo");
+      System.out.println("2. Área del rectángulo");
+      System.out.println("3. Área del triángulo");
+      System.out.print("Seleccione una opción: ");
+      int opcion = sc.nextInt();
+      double base;
+      double altura;
+      double area;
+      switch (opcion) {
+         case 1:
+            System.out.print("Ingrese el radio del círculo: ");
+            double radio = sc.nextDouble();
+            area = areaCirculo(radio);
+            System.out.println("El área del círculo es: " + area);
+            break;
+         case 2:
+            System.out.print("Ingrese la base del rectángulo: ");
+            base = sc.nextDouble();
+            System.out.print("Ingrese la altura del rectángulo: ");
+            altura = sc.nextDouble();
+            area = areaRectangulo(base, altura);
+            System.out.println("El área del rectángulo es: " + area);
+            break;
+         case 3:
+            System.out.print("Ingrese la base del triángulo: ");
+            base = sc.nextDouble();
+            System.out.print("Ingrese la altura del triángulo: ");
+            altura = sc.nextDouble();
+            area = areaTriangulo(base, altura);
+            System.out.println("El área del triángulo es: " + area);
+            break;
+         default:
+            System.out.println("Opción inválida");
+      }
+
+   }
+}
+
+
+
+
