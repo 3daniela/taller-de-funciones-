@@ -1,0 +1,107 @@
+
+patre 1
+
+
+public class CalculadoraDescuentos {
+
+    // Método que calcula el precio final con descuento
+    public static double calcularDescuento(double montoCompra) {
+        double descuento;
+
+        if (montoCompra > 100000) {
+            descuento = montoCompra * 0.15;
+        } else if (montoCompra >= 50000) {
+            descuento = montoCompra * 0.10;
+        } else {
+            descuento = montoCompra * 0.05;
+        }
+
+        double precioFinal = montoCompra - descuento;
+        return precioFinal;
+    }
+
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+
+        System.out.print("Ingrese el monto de la compra: ");
+        double monto = sc.nextDouble();
+
+        double resultado = calcularDescuento(monto);
+
+        System.out.println("El precio final es: $" + resultado);
+    }
+}
+
+
+
+parte 2
+
+public class ContarParesImpares {
+
+    public static String contarParesImpares() {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+
+        int pares = 0;
+        int impares = 0;
+        int numero;
+
+        do {
+            System.out.print("Ingrese un número (0 para terminar): ");
+            numero = sc.nextInt();
+
+            if (numero != 0) {
+                if (numero % 2 == 0) {
+                    pares++;
+                } else {
+                    impares++;
+                }
+            }
+
+        } while (numero != 0);
+
+        System.out.println("Números pares: " + pares);
+        System.out.println("Números impares: " + impares);
+        return " ";
+    }
+
+    public static void main(String[] args) {
+        contarParesImpares(); // Llamado al TODO
+    }
+}
+
+
+
+
+parte 3
+
+
+import java.util.Scanner;
+
+class TablaMultiplicar {
+
+    // FUNCIÓN que genera la tabla de multiplicar
+    public static void generarTabla(int numero, int limite) {
+        for (int i = 1; i <= limite; i++) {
+            int resultado = numero * i;
+            System.out.println(numero + " x " + i + " = " + resultado);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Solicitar el número para la tabla
+        System.out.print("Ingrese el número para la tabla: ");
+        int num = sc.nextInt();
+
+        // Solicitar el límite de la tabla
+        System.out.print("¿Hasta qué número quiere la tabla?: ");
+        int lim = sc.nextInt();
+
+        // Llamar a la función
+        generarTabla(num, lim);
+
+
+    }
+}
