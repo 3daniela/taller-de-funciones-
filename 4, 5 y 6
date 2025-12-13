@@ -1,0 +1,132 @@
+parte 4
+
+
+import java.util.Scanner;
+
+class Main {
+
+    // FUNCIÓN que clasifica la edad
+    public static String clasificarEdad(int edad) {
+
+        if (edad >= 0 && edad <= 12) {
+            return "Niño";
+        } else if (edad >= 13 && edad <= 17) {
+            return "Adolescente";
+        } else if (edad >= 18 && edad <= 59) {
+            return "Adulto";
+        } else if (edad >= 60) {
+            return "Adulto Mayor";
+        } else {
+            return "Edad inválida";
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Solicitar la edad
+        System.out.print("Ingrese la edad: ");
+        int edad = sc.nextInt();
+
+        // Llamar a la función
+        String categoria = clasificarEdad(edad);
+
+        // Mostrar el resultado
+        System.out.println("La persona es: " + categoria);
+
+
+    }
+}
+
+
+
+
+
+parte 5 
+
+
+public class Main {
+   public Main() {
+   }
+
+   public static int calcularFactorial(int numero) {
+      if (numero < 0) {
+         return -1;
+      } else {
+         int factorial = 1;
+
+         for(int i = 1; i <= numero; ++i) {
+            factorial *= i;
+         }
+
+         return factorial;
+      }
+   }
+
+   static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      System.out.print("Ingrese un número entero positivo: ");
+      int num = sc.nextInt();
+      int resultado = calcularFactorial(num);
+      if (resultado == -1) {
+         System.out.println("Error: No se puede calcular factorial de número negativo");
+      } else {
+         System.out.println("El factorial de " + num + " es: " + resultado);
+      }
+
+   }
+}
+
+
+
+
+
+
+parte 6 
+
+
+
+class PromedioCalificaciones {
+   PromedioCalificaciones() {
+   }
+
+   public static void calcularPromedio() {
+      Scanner sc = new Scanner(System.in);
+      int suma = 0;
+      int contador = 0;
+      int invalidas = 0;
+
+      int calificacion;
+      do {
+         System.out.print("Ingrese una calificación (0-10) o -1 para terminar: ");
+         calificacion = sc.nextInt();
+         if (calificacion != -1) {
+            if (calificacion >= 0 && calificacion <= 10) {
+               suma += calificacion;
+               ++contador;
+            } else {
+               ++invalidas;
+               System.out.println("Calificación inválida. Debe estar entre 0 y 10.");
+            }
+         }
+      } while(calificacion != -1);
+
+      if (contador > 0) {
+         double promedio = (double)suma / (double)contador;
+         System.out.println("Promedio: " + promedio);
+         System.out.println("Calificaciones válidas: " + contador);
+         System.out.println("Calificaciones inválidas: " + invalidas);
+      } else {
+         System.out.println("No se ingresaron calificaciones válidas.");
+      }
+
+      sc.close();
+   }
+
+   public static void main(String[] args) {
+      calcularPromedio();
+   }
+}
+
+
